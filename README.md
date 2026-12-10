@@ -29,7 +29,7 @@ The fresher the file, the more accurate the prediction (see [Accuracy](#accuracy
    is discarded and the previous one stays online.
 5. `agps/nml28a.py` reads and writes the file format; the format description is in the module header.
 
-The daily workflow runs at 00:00 UTC with the options `clock=quad5,srp=ecom2` (see [Model choices](#model-choices)).
+The daily workflow runs at 15:17 UTC with the options `clock=quad5,srp=ecom2` (see [Model choices](#model-choices)).
 
 Run locally: `pip install -r requirements.txt`, then `python -m agps.generate --out out --opts clock=quad5,srp=ecom2`.
 
