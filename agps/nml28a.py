@@ -28,7 +28,6 @@ import sys, math, struct, csv, datetime
 
 BLOCK = 32680
 SLOT = 1021
-NSEC = 15
 NSAMP = 28
 STEP = 21600           # 6 hours
 TOE_OFFSET = 10800     # toe in the middle of the interval
@@ -201,21 +200,6 @@ def ecef(ep, t):
     return (xp * math.cos(om) - yp * math.cos(i) * math.sin(om),
             xp * math.sin(om) + yp * math.cos(i) * math.cos(om),
             yp * math.sin(i))
-
-
-def encode_section(values, width):
-    """Integer raw values (28, in LSB) -> section with cubic fit and residuals."""
-    import numpy as np
-    k = np.arange(NSAMP, dtype=float)
-    A = np.stack([np.ones(NSAMP), k, k * k, k ** 3 / 256.0], axis=1)
-    coef = np.linalg.lstsq(A, np.asarray(values, float), rcond=None)[0]
-    h = [int(round(c)) for c in coef]
-    s = [int(round(values[j] - (h[0] + h[1] * j + h[2] * j * j + h[3] * j ** 3 / 256.0)))
-         for j in range(NSAMP)]
-    lim = 1 << (width - 1)
-    if max(abs(x) for x in s) >= lim:
-        raise ValueError("residual exceeds %d bits" % width)
-    return dict(h=h, z=0, s=s)
 
 
 def info(path):

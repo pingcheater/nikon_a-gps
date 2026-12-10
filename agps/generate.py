@@ -132,7 +132,7 @@ def build_blocks(T0, eph, latest, log, clock_fn=None):
             for k in range(1, 28): raan[k] += TWO * round((raan[k - 1] - raan[k]) / TWO)
             raan -= TWO * math.floor(raan[0] / TWO); X[:, 5] -= TWO * math.floor(X[0, 5] / TWO); X[:, 4] -= TWO * math.floor(X[0, 4] / TWO)
             secs = []
-            for name, (pname, width, lsb, _) in zip(ORDER, N.PARAMS):
+            for name, (_, width, lsb, _) in zip(ORDER, N.PARAMS):
                 vals = raan if name == "raan" else X[:, COL[name]]
                 sec, note = encode_robust([int(round(v / lsb)) for v in vals], width)
                 if note: log.append("block %d PRN %d %s: %s clipped" % (b + 1, prn, name, note))

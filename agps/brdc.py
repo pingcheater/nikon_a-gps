@@ -21,7 +21,7 @@ def read_rinex3_gps(path):
                                 sqrtA=v[10], toe=v[21] * 604800 + v[11], tow=v[11], cic=v[12], omega0=v[13], cis=v[14], i0=v[15], crc=v[16],
                                 omega=v[17], omegadot=v[18], idot=v[19], health=v[24], fit=v[28]))
                 i += 8; continue
-            except Exception as e:
+            except Exception:
                 pass
         i += 1
     return out
