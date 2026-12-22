@@ -1,23 +1,21 @@
 # A-GPS file status
 
 - Model: arc=5, clock=quad5, srp=ecom2
-- Generated: 2026-12-21 22:36 UTC
-- Valid: 2026-12-21 14:00 to 2027-01-18 14:00 (GPS time)
-- Orbit data until: 2026-12-21 17:45
+- Generated: 2026-12-22 20:50 UTC
+- Valid: 2026-12-22 14:00 to 2027-01-19 14:00 (GPS time)
+- Orbit data until: 2026-12-22 11:45
 - Satellites (29): 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 23 24 25 26 27 28 29 31 32
 
 ## Checks
 
 - OK    CRC of all blocks
 - OK    at least 24 satellites (29)
-- OK    file vs. own prediction (median 0.9 m, max 12.4 m)
-- OK    file vs. IGS prediction (median 1.1 m, 3248 comparisons)
-- OK    file vs. broadcast ephemerides (median 2.3 m, 94 comparisons)
+- OK    file vs. own prediction (median 0.9 m, max 12.3 m)
+- OK    file vs. IGS prediction (median 1.1 m, 2552 comparisons)
+- OK    file vs. broadcast ephemerides (median 2.3 m, 90 comparisons)
 
 ## Notes
 
-- block 1 PRN 28 M0: h3 clipped
-- block 1 PRN 28 omega: h3 clipped
 - block 2 PRN 28 M0: h3 clipped
 - block 2 PRN 28 omega: h3 clipped
 - block 4 PRN 28 M0: h3 clipped
@@ -25,4 +23,4 @@
 
 ## Downloads
 
-- Total: 131
+- Total: 140
