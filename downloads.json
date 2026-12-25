@@ -1,6 +1,6 @@
 {
  "since": "2026-11-26",
- "previous_versions": 159,
+ "previous_versions": 164,
  "daily": [
   {
    "replaced": "2026-11-26 20:45",
@@ -117,6 +117,10 @@
   {
    "replaced": "2026-12-24 20:42",
    "downloads": 16
+  },
+  {
+   "replaced": "2026-12-25 20:34",
+   "downloads": 5
   }
  ]
 }
